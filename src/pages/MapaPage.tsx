@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { EmptyState, PageTitle, Panel } from '@/components/sige/Panel';
-import { SpecBlock } from '@/components/sige/SpecBlock';
 import { WorldMap } from '@/components/sige/WorldMap';
 import { api } from '@/lib/api';
 import { useFilters } from '@/lib/filters';
@@ -244,24 +243,6 @@ export function MapaPage() {
           </div>
         </>
       )}
-
-      <SpecBlock
-        spec={{
-          id: 'TELA-02',
-          title: 'MAPA DE VENDAS GLOBAL',
-          objective:
-            'Comparar o desempenho geográfico das quatro macrorregiões (NA, EU, JP, Outros) e cruzar o volume de vendas por gênero em cada mercado.',
-          dataPoints: [
-            'Mapa coroplético interativo agrupado por macrorregião.',
-            'Ranking regional com participação percentual sobre o total global.',
-            'Matriz de calor Gênero × Região em milhões de unidades.',
-          ],
-          interactions: [
-            'Hover no mapa destaca a região e exibe tooltip resumido.',
-            'Clique em países, barras regionais ou células do heatmap abre o DrillDrawer filtrado.',
-          ],
-        }}
-      />
     </div>
   );
 }

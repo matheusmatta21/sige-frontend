@@ -5,7 +5,6 @@ import { tooltipStyle } from '@/components/sige/charts';
 import { EsrbBadge } from '@/components/sige/EsrbBadge';
 import { EmptyState, Panel } from '@/components/sige/Panel';
 import { ScoreBar, ScoreCircle, ScoreSquare } from '@/components/sige/Scores';
-import { SpecBlock } from '@/components/sige/SpecBlock';
 import { api } from '@/lib/api';
 import {
   fmtScore,
@@ -433,23 +432,6 @@ export function JogoDetailPage() {
           </div>
         </Panel>
       </div>
-
-      <SpecBlock
-        spec={{
-          id: 'TELA-04',
-          title: 'JOGO',
-          objective:
-            'Apresentar a ficha completa do título: plataformas disponíveis, classificação ESRB, Metascore vs. User Score, divisão regional e benchmark contra a média do gênero.',
-          dataPoints: [
-            'Notas normalizadas na escala 0–10 com faixa de avaliação (Aclamação, Mista, Desfavorável).',
-            'Participação regional em milhões de unidades e percentual.',
-            'Comparativo percentual de vendas e notas frente à média do gênero.',
-          ],
-          interactions: [
-            'Clique nos chips de plataforma alterna entre versões do mesmo título.',
-          ],
-        }}
-      />
     </div>
   );
 }

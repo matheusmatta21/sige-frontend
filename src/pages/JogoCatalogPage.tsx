@@ -3,7 +3,6 @@ import { Link } from '@tanstack/react-router';
 import { EsrbBadge } from '@/components/sige/EsrbBadge';
 import { EmptyState, PageTitle } from '@/components/sige/Panel';
 import { ScorePill } from '@/components/sige/Scores';
-import { SpecBlock } from '@/components/sige/SpecBlock';
 import { api } from '@/lib/api';
 import { useFilters } from '@/lib/filters';
 import { fmtUnits, normalizeScore } from '@/lib/metrics';
@@ -151,22 +150,6 @@ export function JogoCatalogPage() {
           )}
         </>
       )}
-
-      <SpecBlock
-        spec={{
-          id: 'TELA-04',
-          title: 'CATÁLOGO DE JOGOS',
-          objective:
-            'Permitir navegação rápida pelo catálogo ordenado por vendas globais e acesso imediato à ficha analítica individual.',
-          dataPoints: [
-            'Classificação ESRB, plataforma, ano, gênero, unidades globais e nota crítica.',
-          ],
-          interactions: [
-            'Filtro textual por nome/publicadora/gênero combinado com os filtros globais.',
-            'Clique em qualquer card abre a tela de detalhe do título.',
-          ],
-        }}
-      />
     </div>
   );
 }

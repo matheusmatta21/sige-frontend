@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { FileSpreadsheet, FileText } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { PageTitle, Panel } from '@/components/sige/Panel';
-import { SpecBlock } from '@/components/sige/SpecBlock';
 import { api } from '@/lib/api';
 import { useFilters } from '@/lib/filters';
 import { fmtScore, fmtUnits, normalizeScore, REGIONS } from '@/lib/metrics';
@@ -401,22 +400,6 @@ export function RelatoriosPage() {
           )}
         </Panel>
       </div>
-
-      <SpecBlock
-        spec={{
-          id: 'TELA-05',
-          title: 'RELATÓRIOS',
-          objective:
-            'Configurar, pré-visualizar e exportar relatórios executivos em CSV ou PDF respeitando os filtros globais e seções selecionadas.',
-          dataPoints: [
-            'Resumo de KPIs, vendas por região, Top 5 plataformas, Top 5 gêneros e amostra dos principais jogos.',
-          ],
-          interactions: [
-            'Edição ao vivo do título e seleção de seções atualizam a pré-visualização instantaneamente.',
-            'Botões CSV e PDF geram download direto pelo backend.',
-          ],
-        }}
-      />
     </div>
   );
 }

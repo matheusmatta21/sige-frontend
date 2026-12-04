@@ -20,7 +20,6 @@ import {
 } from '@/components/sige/charts';
 import { EmptyState, PageTitle, Panel } from '@/components/sige/Panel';
 import { ScorePill } from '@/components/sige/Scores';
-import { SpecBlock } from '@/components/sige/SpecBlock';
 import { api } from '@/lib/api';
 import { useFilters } from '@/lib/filters';
 import { fmtUnits, normalizeScore, REGIONS } from '@/lib/metrics';
@@ -356,23 +355,6 @@ export function RankingsPage() {
           </div>
         </>
       )}
-
-      <SpecBlock
-        spec={{
-          id: 'TELA-03',
-          title: 'RANKINGS',
-          objective:
-            'Rankear plataformas, gêneros e publicadoras por volume de vendas regionalizado e comparar o perfil regional dos 4 maiores gêneros.',
-          dataPoints: [
-            'Alternância dinâmica Top 5 / Top 10 e dimensão (Plataforma, Gênero, Publicadora).',
-            'Radar comparativo dos 4 principais gêneros por região.',
-            'Tabela consolidada de publicadoras com títulos, vendas, participação e média crítica.',
-          ],
-          interactions: [
-            'Clique em qualquer barra ou linha de publicadora abre o DrillDrawer com seus jogos.',
-          ],
-        }}
-      />
     </div>
   );
 }

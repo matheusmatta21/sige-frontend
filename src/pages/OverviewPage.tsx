@@ -21,7 +21,6 @@ import {
 } from '@/components/sige/charts';
 import { EmptyState, KpiCard, PageTitle, Panel } from '@/components/sige/Panel';
 import { ScoreRing } from '@/components/sige/Scores';
-import { SpecBlock } from '@/components/sige/SpecBlock';
 import { WorldMap } from '@/components/sige/WorldMap';
 import { api } from '@/lib/api';
 import { useFilters } from '@/lib/filters';
@@ -380,23 +379,6 @@ export function OverviewPage() {
           </div>
         </>
       )}
-
-      <SpecBlock
-        spec={{
-          id: 'TELA-01',
-          title: 'VISÃO GERAL (DASHBOARD EXECUTIVO)',
-          objective:
-            'Consolidar KPIs executivos de vendas globais, gênero líder, médias de crítica/usuário, evolução anual por região, participação de plataformas e distribuição geográfica.',
-          dataPoints: [
-            'Unidades globais e gênero líder filtrados em tempo real.',
-            'Média crítica (escala 0–100 normalizada para 0–10) e média de usuários.',
-            'Série histórica empilhada por ano de lançamento e Top 5 plataformas.',
-          ],
-          interactions: [
-            'Clique nas barras anuais, plataformas, fatias da rosca ou regiões do mapa abre o DrillDrawer com os títulos correspondentes.',
-          ],
-        }}
-      />
     </div>
   );
 }
