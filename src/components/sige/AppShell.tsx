@@ -1,13 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useRouterState } from '@tanstack/react-router';
-import { AlertTriangle, Download, Filter, Search } from 'lucide-react';
+import { AlertTriangle, Filter, Search } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import {
   Popover,
   PopoverContent,
@@ -384,7 +378,7 @@ const NAV_LINKS = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const { queryParams, apiError } = useFilters();
+  const { apiError } = useFilters();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
@@ -423,39 +417,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2.5">
             <GlobalSearch />
             <FiltersMenu />
-
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="inline-flex h-9 items-center gap-2 rounded-full border border-primary bg-primary/5 px-4 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Exportar</span>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem
-                  onClick={() => api.exportGamesCsv(queryParams)}
-                >
-                  CSV da visão atual
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() =>
-                    api.exportReport('pdf', queryParams, {
-                      title: 'Relatório de vendas globais',
-                      includeKpis: true,
-                      includeRegions: true,
-                      includePlatforms: true,
-                      includeGenres: true,
-                      includeGames: true,
-                    })
-                  }
-                >
-                  PDF da visão atual
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
         </div>
       </header>
